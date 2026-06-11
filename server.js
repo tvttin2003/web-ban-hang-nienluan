@@ -1,17 +1,20 @@
 const express = require('express');
 const mysql = require('mysql2');
-const cors = require('cors');
+const cors = require('cors'); // 1. THÊM DÒNG NÀY Ở TRÊN CÙNG
 
 const app = express();
-app.use(cors());
-app.use(express.json()); // Cho phép Server đọc dữ liệu định dạng JSON gửi lên
 
+app.use(cors()); // 2. THÊM DÒNG NÀY NGAY PHÍA DƯỚI APP = EXPRESS()
+app.use(express.json());
+
+// ... Các đoạn code kết nối CSDL và các API bên dưới giữ nguyên nguyên vẹn ...
 // 1. Cấu hình kết nối đến CSDL XAMPP
 const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',      // Tài khoản mặc định của XAMPP là root
-    password: '',      // Mật khẩu mặc định của XAMPP là để trống
-    database: 'web_ban_hang'
+    host: process.env.DB_HOST || 'localhost',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'web_ban_hang',
+    port: process.env.DB_PORT || 3306
 });
 
 // Kiểm tra kết nối CSDL
@@ -36,8 +39,7 @@ app.get('/api/products', (req, res) => {
 });
 
 // 3. Khởi chạy Server ở cổng số 3000
-const PORT = process.env.PORT || 3000; 
-
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server Backend đang chạy mượt mà tại cổng: ${PORT}`);
 });
